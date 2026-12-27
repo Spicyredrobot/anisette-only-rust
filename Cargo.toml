@@ -1,0 +1,15 @@
+[package]
+name = "anisette-only"
+version = "0.5.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1"
+webpki-roots = "0.26"
+
+[[example]]
+name = "adi_live_test"
+path = "examples/adi_live_test.rs"
