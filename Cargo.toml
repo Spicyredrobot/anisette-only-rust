@@ -1,0 +1,25 @@
+[package]
+name = "anisette-only"
+version = "0.9.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rustls-pki-types = "1"
+webpki-roots = "0.26"
+
+[target.'cfg(all(not(target_arch = "wasm32"), not(all(target_arch = "x86", target_os = "linux"))))'.dependencies]
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[target.'cfg(all(target_arch = "x86", target_os = "linux"))'.dependencies]
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+rustls-rustcrypto = "0.0.2-alpha"
+
+[[example]]
+name = "adi_live_test"
+path = "examples/adi_live_test.rs"
+
+[[example]]
+name = "adi_wasm"
+path = "examples/adi_wasm.rs"

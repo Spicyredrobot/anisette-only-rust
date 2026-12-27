@@ -1,0 +1,12 @@
+anisette-only
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attribution:
+- CoreADI/IdMS protocol reference and runtime-fetched asset source:
+  hyperion-cs/appleseum (https://github.com/hyperion-cs/appleseum),
+  licensed under the Apache License, Version 2.0.
+  Pinned commit used for per-file runtime retrieval: ebcabfa.
+
+No proprietary IdMS or AMD binary assets are bundled in this source tree
+or compiled into the binary. Only the public FIPS-197 AES-128 lookup
+table (`aes128.bin`) is included inline.

@@ -1,0 +1,13 @@
+/target/
+anisette_state.json
+*.state.json
+apple_inc_root.cer
+apple_ca_bundle.pem
+.anisette-assets/
+*.tmp
+.DS_Store
+
+__pycache__/
+*.py[cod]
+.env
+.env.*

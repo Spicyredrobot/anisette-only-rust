@@ -1,0 +1,34 @@
+name: Build iSH i586-musl Rust binary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-ish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain with i586-unknown-linux-musl target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i586-unknown-linux-musl
+
+      - name: Run unit tests (host)
+        run: cargo test --example adi_live_test
+
+      - name: Build static 32-bit musl binary for iSH
+        run: cargo build --release --target i586-unknown-linux-musl --example adi_live_test
+
+      - name: Verify ELF architecture
+        run: |
+          file target/i586-unknown-linux-musl/release/examples/adi_live_test
+          cp target/i586-unknown-linux-musl/release/examples/adi_live_test ./adi_live_test_ish
+
+      - name: Upload iSH binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: adi_live_test-i586-linux-musl
+          path: adi_live_test_ish
